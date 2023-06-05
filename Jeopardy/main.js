@@ -38,6 +38,12 @@ function initBoard() {
 }
 
 
+function buildCategories () {
+    const fetchReq1 = fetch( `https://jservice.io/api/category?&id=${randInt()}`)
+
+}
+
+
 function getClue () {
     console.log('have a nice day')
 }
