@@ -3,6 +3,8 @@ initCatRow()
 initBoard()
 
 
+document.querySelector('button').addEventListener('click', buildCategories)
+
 function initCatRow() {
     let catRow = document.getElementById('category-row')
     
@@ -12,6 +14,10 @@ function initCatRow() {
         catRow.appendChild(box)
     }
 }
+
+
+
+// CREATE CLUE BOARD  
 
 function initBoard() { 
     let board = document.getElementById('clue-board')
@@ -37,10 +43,12 @@ function initBoard() {
 
 }
 
-
+// CALL API  
 function randInt() {
     return Math.floor(Math.random() * (18418) + 1)
 }
+
+let catArray   = []
 
 
 function buildCategories () {
@@ -60,10 +68,23 @@ function buildCategories () {
 
     allData.then((res) => { 
         console.log(res)
+        catArray = res
+        setCategories(catArray)
     })
 
 }
 
+
+//LOAD CATEGORIES TO THE BOARD 
+
+
+function setCategories (catArray) {
+    let element = document.getElementById('category-row')
+        let children = element.children;
+        for(let i = 0 ; i <children.length; i++) {
+            children[i].innerHTML = catArray[i].title 
+        }
+}
 
 function getClue () {
     console.log('have a nice day')
