@@ -86,6 +86,20 @@ function setCategories (catArray) {
         }
 }
 
-function getClue () {
-    console.log('have a nice day')
+
+function getClue (event) { 
+    let child = event.currentTarget 
+    child.classList.add('clicked-box')
+    let boxValue = child.innerHTML.slice(1)
+    let parent = child.parentNode
+    let index = Array.prototype.findIndex.call(parent.children, (c) => c === child)
+    let cluesList = catArray[index].clues 
+    let clue  = cluesList.find(obj => {
+        return obj.value == boxValue 
+    })
+    console.log(clue)
 }
+
+// function getClue () {
+//     console.log('have a nice day')
+// }
